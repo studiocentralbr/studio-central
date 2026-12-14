@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Studio Central — Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#050816; --surface:#0b1026; --surface2:#111936; --surface3:#17204a;
+  --text:#f4f6ff; --dim:#9aa6c7; --faint:#6b7699;
+  --border:rgba(148,163,255,.16); --border2:rgba(148,163,255,.34);
+  --accent:#7c3aed; --accent2:#22d3ee; --gold:#d9b45b; --ok:#34d399; --warn:#fbbf24; --danger:#fb7185;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:radial-gradient(900px 480px at 85% -10%,rgba(124,58,237,.28),transparent 60%),
+             radial-gradient(760px 420px at -10% 12%,rgba(34,211,238,.14),transparent 55%),
+             linear-gradient(180deg,#070b20 0%,var(--bg) 340px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.disp{font-family:"Sora","Manrope",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.25rem;
+  transition:scale .22s cubic-bezier(.22,1,.36,1),translate .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,border-color .2s,background-color .2s}
+button:hover,button:focus-visible{scale:1.035;box-shadow:0 12px 32px rgba(124,58,237,.45),0 0 20px rgba(34,211,238,.28)}
+button:active{scale:.97}
+input,textarea,select{font:inherit;color:var(--text);color-scheme:dark}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+.panel{background:linear-gradient(160deg,rgba(23,32,74,.72),rgba(11,16,38,.92));border:1px solid var(--border);border-radius:20px}
+.panel-soft{background:rgba(17,25,54,.55);border:1px solid var(--border);border-radius:16px}
+.lift{transition:scale .25s cubic-bezier(.22,1,.36,1),translate .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
+.lift:hover{scale:1.02;translate:0 -4px;border-color:var(--border2);box-shadow:0 16px 40px rgba(124,58,237,.35),0 0 24px rgba(34,211,238,.18);position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes barin{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes flameflick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.15) rotate(2deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.rise{animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+.grad{background:linear-gradient(90deg,#a78bfa,#f0abfc,#67e8f9);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 6s ease infinite}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:14px;padding:.7rem 1.2rem;font-weight:800;font-size:.95rem}
+.btn-primary{background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;box-shadow:0 10px 30px rgba(124,58,237,.45)}
+.btn-ghost{border:1px solid var(--border2);background:rgba(17,25,54,.6);color:var(--text)}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.28rem .75rem;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+.field{width:100%;border-radius:12px;border:1px solid var(--border);background:rgba(5,8,22,.72);padding:.65rem .8rem;font-size:.95rem;outline:none}
+.field:focus{border-color:rgba(34,211,238,.65);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.field::placeholder{color:var(--faint)}
+/* header */
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(5,8,22,.78);border-bottom:1px solid var(--border)}
+.hrow{display:flex;align-items:center;gap:.6rem;padding:.65rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#22d3ee);display:grid;place-items:center;box-shadow:0 8px 22px rgba(124,58,237,.5)}
+.demo-badge{background:linear-gradient(90deg,#f59e0b,#f97316);color:#1a1002}
+nav.views{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 0 .7rem}
+nav.views button{border:1px solid var(--border);background:rgba(17,25,54,.55);border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.86rem;color:var(--dim)}
+nav.views button.on{background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.langwrap{position:relative;margin-left:auto}
+.langbtn{display:flex;align-items:center;gap:.45rem;border:1px solid var(--border2);background:rgba(17,25,54,.7);border-radius:999px;padding:.4rem .8rem;font-weight:800;font-size:.85rem}
+.flag{width:22px;height:16px;border-radius:3px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.flag svg{display:block;width:100%;height:100%}
+.langmenu{position:fixed;left:1rem;top:4rem;width:15rem;max-width:calc(100vw - 2rem);padding:.45rem;z-index:60;animation:pop .25s both}
+.langmenu button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.55rem .65rem;border-radius:12px;font-weight:700;font-size:.9rem}
+.langmenu button:hover{background:rgba(124,58,237,.18)}
+.langmenu .sel{margin-left:auto;color:var(--accent2);font-size:.72rem;font-weight:800}
+.demo-strip{margin-top:1rem;border:1px solid rgba(245,158,11,.45);background:linear-gradient(90deg,rgba(245,158,11,.16),rgba(249,115,22,.08));border-radius:16px;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:flex-start}
+.demo-strip b{color:#fcd34d}
+main{padding-bottom:7rem}
+section.view{display:none}
+section.view.on{display:block;animation:viewin .45s cubic-bezier(.22,1,.36,1) both}
+.grid{display:grid;gap:1rem}
+@media(min-width:640px){.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.hero{display:grid;gap:2rem;padding:2.2rem 0 1rem;align-items:center}
+@media(min-width:1024px){.hero{grid-template-columns:1.05fr .95fr;padding-top:3.2rem}}
+.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.06;font-weight:800;margin:.9rem 0 0}
+.lead{color:var(--dim);font-size:1.05rem;line-height:1.65}
+.timeline{background-image:repeating-linear-gradient(90deg,rgba(148,163,255,.14) 0,rgba(148,163,255,.14) 1px,transparent 1px,transparent 56px)}
+.tbar{height:2.25rem;border-radius:9px;padding:.45rem .75rem;font-size:.78rem;font-weight:800;color:#fff;transform-origin:left;animation:barin .9s cubic-bezier(.22,1,.36,1) both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,58,237,.5),rgba(34,211,238,.35));border:1px solid var(--border2);font-size:1.25rem}
+.stat-num{font-family:"Sora",sans-serif;font-size:1.7rem;font-weight:800}
+.progress{height:8px;border-radius:99px;background:rgba(148,163,255,.15);overflow:hidden}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#22d3ee);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.mission{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;padding:.8rem .9rem}
+.mission .box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--border2);display:grid;place-items:center;color:#fff;font-weight:900}
+.mission.done .box{background:linear-gradient(135deg,#059669,#22d3ee);border-color:transparent}
+.mission.done .mt{text-decoration:line-through;color:var(--faint)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.cal .dow{text-align:center;font-size:.68rem;font-weight:800;color:var(--faint);letter-spacing:.06em}
+.cal .day{min-height:5.2rem;border:1px solid var(--border);border-radius:13px;padding:.45rem;background:rgba(17,25,54,.45);text-align:left;vertical-align:top}
+.cal .day.today{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 0 18px rgba(34,211,238,.15)}
+.cal .dn{font-weight:800;font-size:.8rem;color:var(--dim)}
+.cal .post{margin-top:.35rem;font-size:.66rem;font-weight:800;line-height:1.25;border-radius:7px;padding:.28rem .4rem;color:#fff;background:linear-gradient(90deg,#7c3aed,#6d28d9)}
+.cal .post.c2{background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.cal .post.c3{background:linear-gradient(90deg,#d97706,#f59e0b)}
+@media(max-width:560px){.cal{gap:.28rem}.cal .day{min-height:4.4rem;padding:.32rem;border-radius:10px}.cal .post{font-size:.58rem;padding:.22rem .3rem}}
+.chatlog{display:flex;flex-direction:column;gap:.6rem;max-height:22rem;overflow-y:auto;padding:.2rem}
+.msg{max-width:88%;padding:.65rem .85rem;border-radius:16px;line-height:1.5;font-size:.93rem;white-space:pre-wrap;animation:pop .3s both}
+.msg.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#6d28d9);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:rgba(23,32,74,.85);border:1px solid var(--border);border-bottom-left-radius:5px}
+.assistant{text-align:left;padding:1rem;width:100%}
+.assistant.on{border-color:rgba(34,211,238,.65);box-shadow:0 0 0 1px rgba(34,211,238,.4),0 14px 34px rgba(124,58,237,.35)}
+.lesson{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;background:rgba(5,8,22,.5);border:1px solid var(--border);width:100%;text-align:left}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;max-width:min(92vw,30rem);padding:.8rem 1.1rem;border-radius:16px;background:linear-gradient(160deg,#1c2650,#0b1026);border:1px solid var(--border2);box-shadow:0 18px 44px rgba(0,0,0,.55);font-weight:700;font-size:.92rem;animation:pop .3s both;text-align:center}
+/* Faísca */
+#faisca{position:fixed;right:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:76px;height:82px;touch-action:none;cursor:grab;filter:drop-shadow(0 14px 26px rgba(34,211,238,.35))}
+#faisca:active{cursor:grabbing}
+#faisca .bob{animation:floaty 4.5s ease-in-out infinite;pointer-events:none}
+#faisca .flame{transform-origin:70px 16px;animation:flameflick 1.6s ease-in-out infinite}
+#faisca .bubble{position:absolute;right:82px;bottom:44px;width:max-content;max-width:13rem;background:#fff;color:#111936;border-radius:16px;border-bottom-right-radius:4px;padding:.55rem .75rem;font-size:.82rem;font-weight:700;line-height:1.35;box-shadow:0 14px 34px rgba(0,0,0,.45);pointer-events:none;animation:pop .35s both}
+#faiscaChat{position:fixed;z-index:85;right:1rem;bottom:calc(6.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(92vw,24rem);padding:1rem;animation:pop .3s both}
+#faiscaChat .chatlog{max-height:16rem}
+/* Tutorial aura */
+#aura{position:fixed;z-index:70;pointer-events:none;border-radius:20px;border:2px solid rgba(167,139,250,.95);
+  box-shadow:0 0 0 4px rgba(124,58,237,.28),0 0 34px rgba(124,58,237,.65),0 0 54px rgba(34,211,238,.4),inset 0 0 26px rgba(124,58,237,.25);
+  overflow:hidden;transition:left .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1)}
+#auraFill{position:absolute;left:0;right:0;top:0;height:0%;background:linear-gradient(180deg,rgba(34,211,238,.30),rgba(124,58,237,.16));border-bottom:2px solid rgba(103,232,249,.9)}
+#tutBar{position:fixed;z-index:86;left:50%;translate:-50% 0;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(94vw,34rem);padding:1rem 1.1rem;animation:pop .3s both}
+#tutCaption{line-height:1.6;font-size:.98rem}
+#tutCaption .said{background:linear-gradient(90deg,rgba(124,58,237,.55),rgba(34,211,238,.4));border-radius:6px;padding:0 .15em}
+.langmenu,#faiscaChat,#tutBar{background:linear-gradient(160deg,#161f47,#0a0f26)}
+.hidden{display:none!important}
+.small{font-size:.82rem;color:var(--dim);line-height:1.55}
+.tag{font-size:.68rem;font-weight:800;padding:.22rem .6rem;border-radius:999px;background:rgba(34,211,238,.14);color:#a5f3fc;border:1px solid rgba(34,211,238,.35)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="logo"><span class="logo-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8L12 2z" fill="#fff"/><circle cx="19" cy="18.5" r="2" fill="#fde68a"/></svg>
+      </span>Studio Central</div>
+      <span class="chip demo-badge" data-i18n="demoBadge">DEMONSTRAÇÃO</span>
+      <div class="langwrap">
+        <button class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="langmenu panel hidden" id="langMenu" role="menu"></div>
+      </div>
+      <button class="btn btn-primary" id="enterBtn" data-i18n="enterDemo" style="padding:.55rem 1rem">Entrar na demo</button>
+    </div>
+    <nav class="views" id="viewNav" aria-label="Studio Central"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="demo-strip rise" role="note">
+    <span aria-hidden="true" style="font-size:1.25rem">🧪</span>
+    <p style="margin:0;font-size:.92rem;line-height:1.55"><b data-i18n="demoTitle">Versão de demonstração para teste.</b>
+    <span data-i18n="demoText">Pode mexer em tudo: não precisa de cadastro, nada é salvo, não há compra real nem painel de administrador. É só para conhecer o Studio Central.</span></p>
+  </div>
+
+  <!-- INÍCIO / SITE PÚBLICO -->
+  <section class="view on" id="view-inicio">
+    <div class="hero">
+      <div>
+        <span class="chip rise" style="border:1px solid rgba(167,139,250,.4);background:rgba(124,58,237,.14);color:#ddd6fe">✦ STUDIO CENTRAL</span>
+        <h1 class="rise" style="animation-delay:90ms" data-i18n-html="heroTitle">Aprenda, crie sites, produza vídeos e divulgue com <span class="grad">inteligência artificial</span> em um só lugar.</h1>
+        <p class="lead rise" style="animation-delay:180ms" data-i18n="heroSub">O Studio Central transforma uma simples descrição em campanha completa: roteiros gerados por IA, calendário de postagens, storyboard, produção acompanhada e pacote pronto para publicar.</p>
+        <div class="rise" style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;animation-delay:270ms">
+          <button class="btn btn-primary" id="heroCta" data-go="dashboard">🚀 <span data-i18n="heroCta">Testar o dashboard</span></button>
+          <button class="btn btn-ghost" id="tutStart">▶ <span data-i18n="heroTut">Tutorial com o Faísca</span></button>
+        </div>
+        <p class="small" style="margin-top:1rem" data-i18n="heroNote">Nesta demonstração, as respostas de IA são exemplos gerados no próprio aparelho, só para você sentir como a plataforma funciona.</p>
+      </div>
+      <div class="panel timeline rise" style="padding:1.2rem;animation-delay:200ms" id="heroPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem">
+          <b class="disp" data-i18n="prodCal">Calendário de produção</b>
+          <span class="tag">Studio Vídeo IA</span>
+        </div>
+        <div style="display:grid;gap:.7rem;margin-top:1.1rem" id="heroBars"></div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.1rem;text-align:center">
+          <div class="panel-soft" style="padding:.7rem .3rem"><b class="disp" data-i18n="h1a">Roteiros</b><div class="small" data-i18n="h1b">gerados por IA</div></div>
+          <div class="panel-soft" style="padding:.7rem .3rem"><b class="disp">Storyboard</b><div class="small" data-i18n="h2b">cena a cena</div></div>
+          <div class="panel-soft" style="padding:.7rem .3rem"><b class="disp" data-i18n="h3a">Pacote</b><div class="small" data-i18n="h3b">pronto p/ postar</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="disp" style="font-size:1.6rem;margin:2.4rem 0 .4rem" data-i18n="toolsTitle">Tudo que você precisa para criar</h2>
+    <p class="small" style="margin:0 0 1.1rem" data-i18n="toolsSub">Toque em uma ferramenta para abrir a tela de demonstração dela.</p>
+    <div class="grid g2 g3" id="toolGrid"></div>
+
+    <h2 class="disp" style="font-size:1.6rem;margin:2.6rem 0 1.1rem" data-i18n="stepsTitle">Como funciona</h2>
+    <div class="grid g2 g4" id="stepGrid"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="view-dashboard">
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:1.6rem">
+      <div>
+        <h2 class="disp" style="font-size:1.7rem;margin:0" data-i18n="dashHello">Olá, visitante! 👋</h2>
+        <p class="small" style="margin:.3rem 0 0"><span data-i18n="dashSub">Bem-vindo ao seu Studio</span> · <span class="tag" data-i18n="demoAccount">conta de demonstração</span></p>
+      </div>
+      <button class="btn btn-primary" data-go="videos">🎬 <span data-i18n="newVideo">CRIAR NOVO VÍDEO</span></button>
+    </div>
+
+    <div class="grid g2" style="margin-top:1.2rem">
+      <div class="panel lift" style="padding:1.2rem" id="foguinhoCard">
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div aria-hidden="true" style="font-size:2.6rem;animation:flameflick 1.6s ease-in-out infinite">🔥</div>
+          <div style="flex:1;min-width:0">
+            <b class="disp" style="font-size:1.15rem"><span data-i18n="foguinho">Foguinho</span> · <span id="streakDays">3</span> <span data-i18n="days">dias</span></b>
+            <p class="small" style="margin:.25rem 0 0" data-i18n="streakHint">Entre todo dia, resgate o foguinho e ganhe créditos.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem">
+          <button class="btn btn-primary" id="claimBtn" style="padding:.55rem 1.1rem">🔥 <span data-i18n="claim">Resgatar</span> +20</button>
+          <span class="small"><span data-i18n="balance">Saldo</span>: <b id="creditBalance" style="color:var(--text)">100</b> <span data-i18n="credits">créditos</span> <span class="tag">demo</span></span>
+        </div>
+        <p class="small hidden" id="claimMsg" style="color:#6ee7b7;margin:.7rem 0 0"></p>
+      </div>
+
+      <div class="panel lift" style="padding:1.2rem">
+        <b class="disp" data-i18n="missions">Missões de hoje</b>
+        <div style="display:grid;gap:.55rem;margin-top:.9rem" id="missionList"></div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem" id="statGrid"></div>
+
+    <h3 class="disp" style="margin:2rem 0 .9rem" data-i18n="quick">Acesso rápido</h3>
+    <div class="grid g2 g3" id="quickGrid"></div>
+
+    <h3 class="disp" style="margin:2rem 0 .9rem" data-i18n="nextPosts">Próximas postagens</h3>
+    <div class="grid g2" id="nextPosts"></div>
+  </section>
+
+  <!-- CURSOS -->
+  <section class="view" id="view-cursos">
+    <h2 class="disp" style="font-size:1.7rem;margin:1.6rem 0 .3rem" data-i18n="coursesTitle">Cursos · Academia</h2>
+    <p class="small" data-i18n="coursesSub">Monte sua trilha de estudos do seu jeito. Toque num curso para ver as aulas.</p>
+    <div class="grid g2 g3" id="courseGrid" style="margin-top:1.1rem"></div>
+  </section>
+
+  <!-- CENTRAL DE IAS -->
+  <section class="view" id="view-ia">
+    <h2 class="disp" style="font-size:1.7rem;margin:1.6rem 0 .3rem" data-i18n="aiTitle">Central de IAs</h2>
+    <p class="small" data-i18n="aiSub">Assistentes especializados para cada tarefa. Escolha um e converse — nesta demo, a resposta é um exemplo gerado no aparelho.</p>
+    <div class="grid g2 g4" id="assistantGrid" style="margin-top:1.1rem"></div>
+    <div class="panel" style="padding:1.1rem;margin-top:1.1rem" id="aiChatPanel">
+      <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+        <b class="disp" id="aiChatTitle">Assistente</b><span class="tag" data-i18n="demoReplyTag">resposta de demonstração</span>
+      </div>
+      <div class="chatlog" id="aiChatLog" style="margin-top:.8rem"></div>
+      <form id="aiForm" style="display:flex;gap:.55rem;margin-top:.8rem">
+        <input class="field" id="aiInput" autocomplete="off" data-i18n-ph="aiPlaceholder" placeholder="Ex.: ideia de vídeo para vender brigadeiro…" />
+        <button class="btn btn-primary" type="submit" style="padding:.6rem 1.1rem" data-i18n="send">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VÍDEOS -->
+  <section class="view" id="view-videos">
+    <h2 class="disp" style="font-size:1.7rem;margin:1.6rem 0 .3rem">Studio Vídeo IA</h2>
+    <p class="small" data-i18n="videoSub">Descreva o produto ou a ideia e veja como nasce um roteiro com storyboard.</p>
+    <div class="panel" style="padding:1.2rem;margin-top:1.1rem" id="videoFormPanel">
+      <label class="small" for="videoIdea" style="font-weight:800;color:var(--text)" data-i18n="videoIdeaLabel">Sua ideia ou produto</label>
+      <div style="display:flex;gap:.55rem;margin-top:.55rem;flex-wrap:wrap">
+        <input class="field" id="videoIdea" style="flex:1;min-width:12rem" autocomplete="off" data-i18n-ph="videoIdeaPh" placeholder="Ex.: tênis de corrida leve para iniciantes" />
+        <button class="btn btn-primary" id="genVideoBtn">✨ <span data-i18n="genScript">Gerar roteiro demo</span></button>
+      </div>
+      <p class="small" style="margin:.7rem 0 0" data-i18n="videoNote">Na versão completa, a IA gera roteiros completos, agenda no calendário e acompanha a produção até o pacote pronto para publicar.</p>
+    </div>
+    <div id="videoResult" style="margin-top:1.1rem"></div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section class="view" id="view-calendario">
+    <div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-top:1.6rem">
+      <div>
+        <h2 class="disp" style="font-size:1.7rem;margin:0" data-i18n="calTitle">Calendário de Conteúdo</h2>
+        <p class="small" style="margin:.3rem 0 0" id="calMonthLabel"></p>
+      </div>
+      <button class="btn btn-ghost" id="addPostBtn">＋ <span data-i18n="addPost">Agendar post demo</span></button>
+    </div>
+    <div class="panel" style="padding:1rem;margin-top:1.1rem" id="calPanel">
+      <div class="cal" id="calGrid"></div>
+    </div>
+    <p class="small" style="margin-top:.8rem" data-i18n="calNote">Toque num dia para agendar um post de demonstração nele. Nada fica salvo ao fechar a página.</p>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="view" id="view-planos">
+    <h2 class="disp" style="font-size:1.7rem;margin:1.6rem 0 .3rem" data-i18n="plansTitle">Planos e preços</h2>
+    <p class="small" data-i18n="plansSub">Valores da plataforma. Nesta demonstração não há compra — os botões só mostram como seria.</p>
+    <div class="grid g2 g4" id="planGrid" style="margin-top:1.4rem"></div>
+    <div class="panel-soft" style="padding:1.1rem;margin-top:1.2rem">
+      <b class="disp" data-i18n="creditsTitle">Créditos e foguinho</b>
+      <p class="small" style="margin:.4rem 0 0" data-i18n="creditsText">Você ganha créditos entrando todo dia (foguinho), cumprindo missões e no plano que escolher. O custo de cada IA sempre aparece antes de usar.</p>
+    </div>
+  </section>
+
+  <footer style="margin-top:3.5rem;border-top:1px solid var(--border);padding-top:1.2rem">
+    <p class="small"><b style="color:var(--text)">Studio Central</b> · <span data-i18n="footerText">Demonstração para teste — sem cadastro, sem salvar dados, sem compra real.</span></p>
+  </footer>
+</main>
+
+<!-- Faísca arrastável -->
+<div id="faisca" role="button" tabindex="0" aria-label="Faísca, robozinho ajudante. Toque para conversar, arraste para mover.">
+  <div class="bubble" id="faiscaBubble"></div>
+  <div class="bob" id="faiscaSvg"></div>
+</div>
+
+<div id="faiscaChat" class="panel hidden" role="dialog" aria-label="Conversa com o Faísca">
+  <div style="display:flex;align-items:center;gap:.6rem">
+    <b class="disp" style="flex:1">Faísca</b>
+    <button class="btn btn-ghost" id="voiceToggle" style="padding:.35rem .8rem;font-size:.82rem" aria-pressed="true">🔊 <span data-i18n="voice">Voz</span></button>
+    <button class="btn btn-ghost" id="faiscaClose" style="padding:.35rem .8rem;font-size:.82rem" data-i18n="close">Fechar</button>
+  </div>
+  <div class="chatlog" id="faiscaLog" style="margin-top:.8rem"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem" id="faiscaChips"></div>
+  <form id="faiscaForm" style="display:flex;gap:.5rem;margin-top:.7rem">
+    <button type="button" class="btn btn-ghost" id="micBtn" style="padding:.55rem .8rem" aria-label="Microfone">🎙️</button>
+    <input class="field" id="faiscaInput" autocomplete="off" data-i18n-ph="faiscaPh" placeholder="Pergunta pro Faísca…" />
+    <button class="btn btn-primary" type="submit" style="padding:.55rem 1rem" data-i18n="send">Enviar</button>
+  </form>
+  <p class="small hidden" id="micMsg" style="margin:.6rem 0 0"></p>
+</div>
+
+<!-- Tutorial: aura + barra -->
+<div id="aura" class="hidden"><div id="auraFill"></div></div>
+<div id="tutBar" class="panel hidden" role="dialog" aria-label="Tutorial do Faísca">
+  <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+    <b class="disp" id="tutTitle" style="flex:1;min-width:8rem"></b>
+    <span class="tag" id="tutStep"></span>
+  </div>
+  <p id="tutCaption" style="margin:.6rem 0 0"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem">
+    <button class="btn btn-ghost" id="tutPrev" style="padding:.5rem 1rem">← <span data-i18n="prev">Anterior</span></button>
+    <button class="btn btn-ghost" id="tutPause" style="padding:.5rem 1rem">⏸ <span data-i18n="pause">Pausar</span></button>
+    <button class="btn btn-primary" id="tutNext" style="padding:.5rem 1.1rem"><span data-i18n="next">Próximo</span> →</button>
+    <button class="btn btn-ghost" id="tutClose" style="padding:.5rem 1rem;margin-left:auto" data-i18n="skipTut">Pular tutorial</button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ Bandeiras SVG de verdade (desenhadas, sem emoji) ============ */
+var FLAGS = {
+  br:'<svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#009739"/><path d="M11 1.6 20 8 11 14.4 2 8Z" fill="#fedD00"/><circle cx="11" cy="8" r="3.1" fill="#012169"/><path d="M8.1 6.9a7.5 7.5 0 0 1 5.9 2.6l-.5.8a8.6 8.6 0 0 0-5.8-2.5Z" fill="#fff"/></svg>',
+  us:'<svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><g fill="#b22234"><rect width="22" height="1.85"/><rect y="3.7" width="22" height="1.85"/><rect y="7.4" width="22" height="1.85"/><rect y="11.1" width="22" height="1.85"/><rect y="14.8" width="22" height="1.2"/></g><rect width="9.5" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.8" cy="1.7" r=".7"/><circle cx="4.7" cy="1.7" r=".7"/><circle cx="7.6" cy="1.7" r=".7"/><circle cx="3.2" cy="4" r=".7"/><circle cx="6.1" cy="4" r=".7"/><circle cx="1.8" cy="6.4" r=".7"/><circle cx="4.7" cy="6.4" r=".7"/><circle cx="7.6" cy="6.4" r=".7"/></g></svg>',
+  es:'<svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#aa151b"/><rect y="4" width="22" height="8" fill="#f1bf00"/><rect x="5" y="6.4" width="2.6" height="3.4" rx=".6" fill="#aa151b"/></svg>',
+  fr:'<svg viewBox="0 0 22 16"><rect width="7.4" height="16" fill="#0055a4"/><rect x="7.4" width="7.3" height="16" fill="#fff"/><rect x="14.7" width="7.3" height="16" fill="#ef4135"/></svg>',
+  de:'<svg viewBox="0 0 22 16"><rect width="22" height="5.4" fill="#151515"/><rect y="5.4" width="22" height="5.3" fill="#dd0000"/><rect y="10.7" width="22" height="5.3" fill="#ffce00"/></svg>',
+  it:'<svg viewBox="0 0 22 16"><rect width="7.4" height="16" fill="#009246"/><rect x="7.4" width="7.3" height="16" fill="#fff"/><rect x="14.7" width="7.3" height="16" fill="#ce2b37"/></svg>'
+};
+var LANGS = [
+  {key:"pt", flag:"br", label:"Português (Brasil)", code:"PT", speech:"pt-BR"},
+  {key:"en", flag:"us", label:"English (US)", code:"EN", speech:"en-US"},
+  {key:"es", flag:"es", label:"Español", code:"ES", speech:"es-ES"},
+  {key:"fr", flag:"fr", label:"Français", code:"FR", speech:"fr-FR"},
+  {key:"de", flag:"de", label:"Deutsch", code:"DE", speech:"de-DE"},
+  {key:"it", flag:"it", label:"Italiano", code:"IT", speech:"it-IT"}
+];
+/* ============ Idiomas (troca básica da interface + voz do Faísca) ============ */
+var STRINGS = {
+pt:{demoBadge:"DEMONSTRAÇÃO",enterDemo:"Entrar na demo",demoTitle:"Versão de demonstração para teste.",demoText:"Pode mexer em tudo: não precisa de cadastro, nada é salvo, não há compra real nem painel de administrador. É só para conhecer o Studio Central.",
+nav_inicio:"Início",nav_dashboard:"Dashboard",nav_cursos:"Cursos",nav_ia:"Central de IAs",nav_videos:"Vídeos",nav_calendario:"Calendário",nav_planos:"Planos",
+heroTitle:'Aprenda, crie sites, produza vídeos e divulgue com <span class="grad">inteligência artificial</span> em um só lugar.',
+heroSub:"O Studio Central transforma uma simples descrição em campanha completa: roteiros gerados por IA, calendário de postagens, storyboard, produção acompanhada e pacote pronto para publicar.",
+heroCta:"Testar o dashboard",heroTut:"Tutorial com o Faísca",heroNote:"Nesta demonstração, as respostas de IA são exemplos gerados no próprio aparelho, só para você sentir como a plataforma funciona.",
+prodCal:"Calendário de produção",h1a:"Roteiros",h1b:"gerados por IA",h2b:"cena a cena",h3a:"Pacote",h3b:"pronto p/ postar",
+toolsTitle:"Tudo que você precisa para criar",toolsSub:"Toque em uma ferramenta para abrir a tela de demonstração dela.",stepsTitle:"Como funciona",
+dashHello:"Olá, visitante! 👋",dashSub:"Bem-vindo ao seu Studio",demoAccount:"conta de demonstração",newVideo:"CRIAR NOVO VÍDEO",
+foguinho:"Foguinho",days:"dias",streakHint:"Entre todo dia, resgate o foguinho e ganhe créditos.",claim:"Resgatar",balance:"Saldo",credits:"créditos",
+missions:"Missões de hoje",quick:"Acesso rápido",nextPosts:"Próximas postagens",
+coursesTitle:"Cursos · Academia",coursesSub:"Monte sua trilha de estudos do seu jeito. Toque num curso para ver as aulas.",
+aiTitle:"Central de IAs",aiSub:"Assistentes especializados para cada tarefa. Escolha um e converse — nesta demo, a resposta é um exemplo gerado no aparelho.",
+demoReplyTag:"resposta de demonstração",aiPlaceholder:"Ex.: ideia de vídeo para vender brigadeiro…",send:"Enviar",
+videoSub:"Descreva o produto ou a ideia e veja como nasce um roteiro com storyboard.",videoIdeaLabel:"Sua ideia ou produto",
+videoIdeaPh:"Ex.: tênis de corrida leve para iniciantes",genScript:"Gerar roteiro demo",
+videoNote:"Na versão completa, a IA gera roteiros completos, agenda no calendário e acompanha a produção até o pacote pronto para publicar.",
+calTitle:"Calendário de Conteúdo",addPost:"Agendar post demo",calNote:"Toque num dia para agendar um post de demonstração nele. Nada fica salvo ao fechar a página.",
+plansTitle:"Planos e preços",plansSub:"Valores da plataforma. Nesta demonstração não há compra — os botões só mostram como seria.",
+creditsTitle:"Créditos e foguinho",creditsText:"Você ganha créditos entrando todo dia (foguinho), cumprindo missões e no plano que escolher. O custo de cada IA sempre aparece antes de usar.",
+footerText:"Demonstração para teste — sem cadastro, sem salvar dados, sem compra real.",
+voice:"Voz",close:"Fechar",faiscaPh:"Pergunta pro Faísca…",prev:"Anterior",pause:"Pausar",resume:"Continuar",next:"Próximo",skipTut:"Pular tutorial",finish:"Terminar",
+bubble:"Oi! Eu sou o Faísca. Toca em mim ou me arrasta pra onde quiser! 🔥",
+selected:"Selecionado",lessons:"aulas",watchDemo:"Assistir (demo)"},
+en:{demoBadge:"DEMO",enterDemo:"Enter the demo",demoTitle:"Demo version for testing.",demoText:"Feel free to tap everything: no sign-up needed, nothing is saved, there is no real purchase and no admin panel. It is just to explore Studio Central.",
+nav_inicio:"Home",nav_dashboard:"Dashboard",nav_cursos:"Courses",nav_ia:"AI Center",nav_videos:"Videos",nav_calendario:"Calendar",nav_planos:"Plans",
+heroTitle:'Learn, build websites, produce videos and promote with <span class="grad">artificial intelligence</span> in one place.',
+heroSub:"Studio Central turns a simple description into a full campaign: AI-generated scripts, a posting calendar, storyboard, tracked production and a ready-to-post package.",
+heroCta:"Try the dashboard",heroTut:"Tutorial with Faísca",heroNote:"In this demo, AI replies are examples generated on your device, just so you can feel how the platform works.",
+prodCal:"Production calendar",h1a:"Scripts",h1b:"generated by AI",h2b:"scene by scene",h3a:"Package",h3b:"ready to post",
+toolsTitle:"Everything you need to create",toolsSub:"Tap a tool to open its demo screen.",stepsTitle:"How it works",
+dashHello:"Hi, visitor! 👋",dashSub:"Welcome to your Studio",demoAccount:"demo account",newVideo:"CREATE NEW VIDEO",
+foguinho:"Flame streak",days:"days",streakHint:"Come back every day, claim the flame and earn credits.",claim:"Claim",balance:"Balance",credits:"credits",
+missions:"Today's missions",quick:"Quick access",nextPosts:"Upcoming posts",
+coursesTitle:"Courses · Academy",coursesSub:"Build your study path your way. Tap a course to see its lessons.",
+aiTitle:"AI Center",aiSub:"Specialized assistants for every task. Pick one and chat — in this demo the reply is an example generated on your device.",
+demoReplyTag:"demo reply",aiPlaceholder:"E.g.: video idea to sell brigadeiro…",send:"Send",
+videoSub:"Describe the product or idea and see how a script with storyboard is born.",videoIdeaLabel:"Your idea or product",
+videoIdeaPh:"E.g.: lightweight running shoes for beginners",genScript:"Generate demo script",
+videoNote:"In the full version, AI generates complete scripts, schedules them on the calendar and tracks production until the ready-to-post package.",
+calTitle:"Content Calendar",addPost:"Schedule demo post",calNote:"Tap a day to schedule a demo post on it. Nothing is saved when you close the page.",
+plansTitle:"Plans and pricing",plansSub:"Platform prices. There is no purchase in this demo — buttons only show how it would work.",
+creditsTitle:"Credits and flame",creditsText:"You earn credits by showing up daily (flame), completing missions and from your plan. Every AI cost is shown before you use it.",
+footerText:"Demo for testing — no sign-up, no saved data, no real purchase.",
+voice:"Voice",close:"Close",faiscaPh:"Ask Faísca…",prev:"Back",pause:"Pause",resume:"Resume",next:"Next",skipTut:"Skip tutorial",finish:"Finish",
+bubble:"Hi! I'm Faísca. Tap me or drag me anywhere you like! 🔥",
+selected:"Selected",lessons:"lessons",watchDemo:"Watch (demo)"},
+es:{demoBadge:"DEMOSTRACIÓN",enterDemo:"Entrar a la demo",demoTitle:"Versión de demostración para probar.",demoText:"Puedes tocar todo: no necesitas registro, nada se guarda, no hay compra real ni panel de administrador. Es solo para conocer Studio Central.",
+nav_inicio:"Inicio",nav_dashboard:"Panel",nav_cursos:"Cursos",nav_ia:"Central de IAs",nav_videos:"Videos",nav_calendario:"Calendario",nav_planos:"Planes",
+heroTitle:'Aprende, crea sitios, produce videos y promociona con <span class="grad">inteligencia artificial</span> en un solo lugar.',
+heroSub:"Studio Central convierte una simple descripción en una campaña completa: guiones generados por IA, calendario de publicaciones, storyboard, producción acompañada y paquete listo para publicar.",
+heroCta:"Probar el panel",heroTut:"Tutorial con Faísca",heroNote:"En esta demostración, las respuestas de IA son ejemplos generados en el propio dispositivo, solo para sentir cómo funciona la plataforma.",
+prodCal:"Calendario de producción",h1a:"Guiones",h1b:"generados por IA",h2b:"escena a escena",h3a:"Paquete",h3b:"listo para publicar",
+toolsTitle:"Todo lo que necesitas para crear",toolsSub:"Toca una herramienta para abrir su pantalla de demostración.",stepsTitle:"Cómo funciona",
+dashHello:"¡Hola, visitante! 👋",dashSub:"Bienvenido a tu Studio",demoAccount:"cuenta de demostración",newVideo:"CREAR NUEVO VIDEO",
+foguinho:"Llamita",days:"días",streakHint:"Entra cada día, reclama la llamita y gana créditos.",claim:"Reclamar",balance:"Saldo",credits:"créditos",
+missions:"Misiones de hoy",quick:"Acceso rápido",nextPosts:"Próximas publicaciones",
+coursesTitle:"Cursos · Academia",coursesSub:"Arma tu ruta de estudio a tu manera. Toca un curso para ver las clases.",
+aiTitle:"Central de IAs",aiSub:"Asistentes especializados para cada tarea. Elige uno y conversa — en esta demo la respuesta es un ejemplo generado en el dispositivo.",
+demoReplyTag:"respuesta de demostración",aiPlaceholder:"Ej.: idea de video para vender brigadeiro…",send:"Enviar",
+videoSub:"Describe el producto o la idea y mira cómo nace un guion con storyboard.",videoIdeaLabel:"Tu idea o producto",
+videoIdeaPh:"Ej.: zapatillas de correr ligeras para principiantes",genScript:"Generar guion demo",
+videoNote:"En la versión completa, la IA genera guiones completos, los agenda en el calendario y acompaña la producción hasta el paquete listo para publicar.",
+calTitle:"Calendario de Contenido",addPost:"Agendar post demo",calNote:"Toca un día para agendar un post de demostración. Nada se guarda al cerrar la página.",
+plansTitle:"Planes y precios",plansSub:"Valores de la plataforma. En esta demostración no hay compra — los botones solo muestran cómo sería.",
+creditsTitle:"Créditos y llamita",creditsText:"Ganas créditos entrando cada día (llamita), cumpliendo misiones y con tu plan. El costo de cada IA siempre aparece antes de usarla.",
+footerText:"Demostración para probar — sin registro, sin guardar datos, sin compra real.",
+voice:"Voz",close:"Cerrar",faiscaPh:"Pregúntale a Faísca…",prev:"Anterior",pause:"Pausar",resume:"Continuar",next:"Siguiente",skipTut:"Saltar tutorial",finish:"Terminar",
+bubble:"¡Hola! Soy Faísca. ¡Tócame o arrástrame a donde quieras! 🔥",
+selected:"Seleccionado",lessons:"clases",watchDemo:"Ver (demo)"},
+fr:{demoBadge:"DÉMO",enterDemo:"Entrer dans la démo",demoTitle:"Version de démonstration pour tester.",demoText:"Touchez à tout : pas d'inscription, rien n'est enregistré, aucun achat réel ni panneau admin. C'est juste pour découvrir Studio Central.",
+nav_inicio:"Accueil",nav_dashboard:"Tableau de bord",nav_cursos:"Cours",nav_ia:"Centre d'IA",nav_videos:"Vidéos",nav_calendario:"Calendrier",nav_planos:"Formules",
+heroTitle:'Apprenez, créez des sites, produisez des vidéos et promouvez avec <span class="grad">l\'intelligence artificielle</span> au même endroit.',
+heroSub:"Studio Central transforme une simple description en campagne complète : scripts générés par IA, calendrier de publication, storyboard, production suivie et pack prêt à publier.",
+heroCta:"Tester le tableau de bord",heroTut:"Tutoriel avec Faísca",heroNote:"Dans cette démo, les réponses IA sont des exemples générés sur l'appareil, juste pour sentir le fonctionnement.",
+prodCal:"Calendrier de production",h1a:"Scripts",h1b:"générés par IA",h2b:"scène par scène",h3a:"Pack",h3b:"prêt à publier",
+toolsTitle:"Tout pour créer",toolsSub:"Touchez un outil pour ouvrir son écran de démo.",stepsTitle:"Comment ça marche",
+dashHello:"Salut, visiteur ! 👋",dashSub:"Bienvenue dans votre Studio",demoAccount:"compte de démo",newVideo:"CRÉER UNE VIDÉO",
+foguinho:"Flamme",days:"jours",streakHint:"Revenez chaque jour, réclamez la flamme et gagnez des crédits.",claim:"Réclamer",balance:"Solde",credits:"crédits",
+missions:"Missions du jour",quick:"Accès rapide",nextPosts:"Prochaines publications",
+coursesTitle:"Cours · Académie",coursesSub:"Composez votre parcours d'étude. Touchez un cours pour voir les leçons.",
+aiTitle:"Centre d'IA",aiSub:"Des assistants spécialisés pour chaque tâche. Choisissez-en un — dans cette démo, la réponse est un exemple généré sur l'appareil.",
+demoReplyTag:"réponse de démo",aiPlaceholder:"Ex. : idée de vidéo pour vendre des brigadeiros…",send:"Envoyer",
+videoSub:"Décrivez le produit ou l'idée et voyez naître un script avec storyboard.",videoIdeaLabel:"Votre idée ou produit",
+videoIdeaPh:"Ex. : chaussures de course légères pour débutants",genScript:"Générer un script démo",
+videoNote:"Dans la version complète, l'IA génère des scripts complets, les planifie et suit la production jusqu'au pack prêt à publier.",
+calTitle:"Calendrier de Contenu",addPost:"Planifier un post démo",calNote:"Touchez un jour pour y planifier un post de démo. Rien n'est enregistré à la fermeture.",
+plansTitle:"Formules et prix",plansSub:"Prix de la plateforme. Aucun achat dans cette démo — les boutons montrent seulement le principe.",
+creditsTitle:"Crédits et flamme",creditsText:"Gagnez des crédits chaque jour (flamme), avec les missions et votre formule. Le coût de chaque IA s'affiche avant usage.",
+footerText:"Démo pour tester — sans inscription, sans données enregistrées, sans achat réel.",
+voice:"Voix",close:"Fermer",faiscaPh:"Demandez à Faísca…",prev:"Précédent",pause:"Pause",resume:"Reprendre",next:"Suivant",skipTut:"Passer le tutoriel",finish:"Terminer",
+bubble:"Salut ! Je suis Faísca. Touchez-moi ou déplacez-moi où vous voulez ! 🔥",
+selected:"Sélectionné",lessons:"leçons",watchDemo:"Regarder (démo)"},
+de:{demoBadge:"DEMO",enterDemo:"Demo betreten",demoTitle:"Demo-Version zum Testen.",demoText:"Tippe alles an: keine Registrierung, nichts wird gespeichert, kein echter Kauf und kein Admin-Bereich. Nur zum Kennenlernen von Studio Central.",
+nav_inicio:"Start",nav_dashboard:"Dashboard",nav_cursos:"Kurse",nav_ia:"KI-Zentrale",nav_videos:"Videos",nav_calendario:"Kalender",nav_planos:"Pläne",
+heroTitle:'Lerne, baue Websites, produziere Videos und wirb mit <span class="grad">künstlicher Intelligenz</span> an einem Ort.',
+heroSub:"Studio Central verwandelt eine einfache Beschreibung in eine komplette Kampagne: KI-Drehbücher, Posting-Kalender, Storyboard, begleitete Produktion und fertiges Paket zum Posten.",
+heroCta:"Dashboard testen",heroTut:"Tutorial mit Faísca",heroNote:"In dieser Demo sind KI-Antworten Beispiele vom Gerät, nur damit du spürst, wie die Plattform funktioniert.",
+prodCal:"Produktionskalender",h1a:"Drehbücher",h1b:"von KI erstellt",h2b:"Szene für Szene",h3a:"Paket",h3b:"bereit zum Posten",
+toolsTitle:"Alles zum Erstellen",toolsSub:"Tippe auf ein Werkzeug, um seinen Demo-Bildschirm zu öffnen.",stepsTitle:"So funktioniert es",
+dashHello:"Hallo, Besucher! 👋",dashSub:"Willkommen in deinem Studio",demoAccount:"Demo-Konto",newVideo:"NEUES VIDEO ERSTELLEN",
+foguinho:"Flamme",days:"Tage",streakHint:"Komm jeden Tag, hole die Flamme und verdiene Credits.",claim:"Abholen",balance:"Guthaben",credits:"Credits",
+missions:"Missionen heute",quick:"Schnellzugriff",nextPosts:"Nächste Posts",
+coursesTitle:"Kurse · Akademie",coursesSub:"Stelle deinen Lernweg zusammen. Tippe auf einen Kurs für die Lektionen.",
+aiTitle:"KI-Zentrale",aiSub:"Spezialisierte Assistenten für jede Aufgabe. Wähle einen — in dieser Demo ist die Antwort ein Beispiel vom Gerät.",
+demoReplyTag:"Demo-Antwort",aiPlaceholder:"Z. B.: Videoidee, um Brigadeiro zu verkaufen…",send:"Senden",
+videoSub:"Beschreibe Produkt oder Idee und sieh, wie ein Drehbuch mit Storyboard entsteht.",videoIdeaLabel:"Deine Idee oder dein Produkt",
+videoIdeaPh:"Z. B.: leichte Laufschuhe für Anfänger",genScript:"Demo-Drehbuch erstellen",
+videoNote:"In der Vollversion erstellt die KI komplette Drehbücher, plant sie im Kalender und begleitet die Produktion bis zum fertigen Paket.",
+calTitle:"Content-Kalender",addPost:"Demo-Post planen",calNote:"Tippe auf einen Tag, um einen Demo-Post zu planen. Beim Schließen wird nichts gespeichert.",
+plansTitle:"Pläne und Preise",plansSub:"Plattformpreise. Kein Kauf in dieser Demo — die Buttons zeigen nur, wie es wäre.",
+creditsTitle:"Credits und Flamme",creditsText:"Verdiene Credits täglich (Flamme), durch Missionen und deinen Plan. Die KI-Kosten stehen immer vorher da.",
+footerText:"Demo zum Testen — ohne Registrierung, ohne gespeicherte Daten, ohne echten Kauf.",
+voice:"Stimme",close:"Schließen",faiscaPh:"Frag Faísca…",prev:"Zurück",pause:"Pause",resume:"Weiter",next:"Weiter",skipTut:"Tutorial überspringen",finish:"Fertig",
+bubble:"Hi! Ich bin Faísca. Tippe mich an oder zieh mich, wohin du willst! 🔥",
+selected:"Ausgewählt",lessons:"Lektionen",watchDemo:"Ansehen (Demo)"},
+it:{demoBadge:"DEMO",enterDemo:"Entra nella demo",demoTitle:"Versione dimostrativa da provare.",demoText:"Tocca pure tutto: nessuna registrazione, nulla viene salvato, nessun acquisto reale né pannello admin. Serve solo per conoscere Studio Central.",
+nav_inicio:"Home",nav_dashboard:"Dashboard",nav_cursos:"Corsi",nav_ia:"Centro IA",nav_videos:"Video",nav_calendario:"Calendario",nav_planos:"Piani",
+heroTitle:'Impara, crea siti, produci video e promuovi con <span class="grad">l\'intelligenza artificiale</span> in un unico posto.',
+heroSub:"Studio Central trasforma una semplice descrizione in una campagna completa: copioni generati dall'IA, calendario dei post, storyboard, produzione seguita e pacchetto pronto da pubblicare.",
+heroCta:"Prova la dashboard",heroTut:"Tutorial con Faísca",heroNote:"In questa demo le risposte IA sono esempi generati sul dispositivo, solo per sentire come funziona la piattaforma.",
+prodCal:"Calendario di produzione",h1a:"Copioni",h1b:"generati dall'IA",h2b:"scena per scena",h3a:"Pacchetto",h3b:"pronto da pubblicare",
+toolsTitle:"Tutto per creare",toolsSub:"Tocca uno strumento per aprire la sua schermata demo.",stepsTitle:"Come funziona",
+dashHello:"Ciao, visitatore! 👋",dashSub:"Benvenuto nel tuo Studio",demoAccount:"account demo",newVideo:"CREA NUOVO VIDEO",
+foguinho:"Fiamma",days:"giorni",streakHint:"Torna ogni giorno, riscuoti la fiamma e guadagna crediti.",claim:"Riscuoti",balance:"Saldo",credits:"crediti",
+missions:"Missioni di oggi",quick:"Accesso rapido",nextPosts:"Prossimi post",
+coursesTitle:"Corsi · Accademia",coursesSub:"Costruisci il tuo percorso di studio. Tocca un corso per vedere le lezioni.",
+aiTitle:"Centro IA",aiSub:"Assistenti specializzati per ogni compito. Scegline uno — in questa demo la risposta è un esempio generato sul dispositivo.",
+demoReplyTag:"risposta demo",aiPlaceholder:"Es.: idea video per vendere brigadeiro…",send:"Invia",
+videoSub:"Descrivi il prodotto o l'idea e guarda nascere un copione con storyboard.",videoIdeaLabel:"La tua idea o prodotto",
+videoIdeaPh:"Es.: scarpe da corsa leggere per principianti",genScript:"Genera copione demo",
+videoNote:"Nella versione completa l'IA genera copioni completi, li programma nel calendario e segue la produzione fino al pacchetto pronto.",
+calTitle:"Calendario dei Contenuti",addPost:"Programma post demo",calNote:"Tocca un giorno per programmare un post demo. Nulla viene salvato alla chiusura.",
+plansTitle:"Piani e prezzi",plansSub:"Prezzi della piattaforma. Nessun acquisto in questa demo — i pulsanti mostrano solo come sarebbe.",
+creditsTitle:"Crediti e fiamma",creditsText:"Guadagni crediti ogni giorno (fiamma), con le missioni e il tuo piano. Il costo di ogni IA appare sempre prima dell'uso.",
+footerText:"Demo da provare — senza registrazione, senza dati salvati, senza acquisti reali.",
+voice:"Voce",close:"Chiudi",faiscaPh:"Chiedi a Faísca…",prev:"Indietro",pause:"Pausa",resume:"Riprendi",next:"Avanti",skipTut:"Salta tutorial",finish:"Fine",
+bubble:"Ciao! Sono Faísca. Toccami o trascinami dove vuoi! 🔥",
+selected:"Selezionato",lessons:"lezioni",watchDemo:"Guarda (demo)"}
+};
+var lang = "pt";
+function t(k){ return (STRINGS[lang] && STRINGS[lang][k]) || STRINGS.pt[k] || k; }
+function langObj(){ return LANGS.filter(function(l){return l.key===lang;})[0] || LANGS[0]; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.add("hidden");},3400); }
+/* ============ Dados de demonstração (exemplos, nada salvo) ============ */
+var VIEWS = ["inicio","dashboard","cursos","ia","videos","calendario","planos"];
+var TOOLS = [
+ {icon:"🎬",view:"videos",title:"Studio Vídeo IA",text:"Descreva o produto, receba roteiros completos, organize no calendário, aprove e acompanhe a produção até o pacote pronto para publicar."},
+ {icon:"🗓️",view:"calendario",title:"Calendário inteligente",text:"Planeje os dias de postagem da campanha e veja cada vídeo encaixado na data certa, com plataforma, formato e estado."},
+ {icon:"🎓",view:"cursos",title:"Academia Studio",text:"Cursos de IA, criação de sites, prompts, marketing, vídeos e vendas para evoluir junto com a plataforma."},
+ {icon:"🤖",view:"ia",title:"Central de IAs",text:"Assistentes especializados para prompt, texto, roteiro, legenda e ideia — escolha um e converse, até falando pelo microfone."},
+ {icon:"📣",view:"ia",title:"Marketing Studio",text:"Campanhas, legendas, hashtags, anúncios e estratégias para Instagram, TikTok, YouTube e outras plataformas."},
+ {icon:"🔥",view:"dashboard",title:"Foguinho e missões",text:"Entre todo dia, resgate o foguinho, cumpra missões e ganhe créditos para usar nas IAs."}
+];
+var STEPS = [
+ ["1","Crie conversando","Escreva do seu jeito e a IA de criação monta a campanha e a agenda no calendário."],
+ ["2","Revise os roteiros","A IA gera vários roteiros completos já agendados no calendário. Edite o que quiser."],
+ ["3","Aprove e produza","Aprove o roteiro, gere o storyboard em cenas e inicie a produção."],
+ ["4","Receba o pacote","Vídeo, título, descrição, legenda, hashtags e CTA organizados para publicar."]
+];
+var COURSES = [
+ {icon:"🤖",title:"IA na prática",level:"Iniciante",progress:65,lessons:["O que a IA consegue fazer por você","Prompts que funcionam de verdade","Criando textos e ideias em minutos","Revisando e melhorando o resultado"]},
+ {icon:"🎬",title:"Vídeos que vendem",level:"Iniciante",progress:30,lessons:["O gancho dos 3 primeiros segundos","Roteiro curto que prende atenção","Gravando bem só com o celular","Legenda, hashtags e CTA"]},
+ {icon:"🌐",title:"Criador de Sites com IA",level:"Intermediário",progress:0,lessons:["Site comercial a partir de uma conversa","Landing page que converte","Portfólio profissional","Publicando e divulgando"]},
+ {icon:"📣",title:"Marketing e redes sociais",level:"Intermediário",progress:45,lessons:["Calendário de conteúdo sem travar","Campanhas para Instagram e TikTok","Anúncios simples que funcionam","Lendo resultados e ajustando"]},
+ {icon:"✍️",title:"Prompts avançados",level:"Avançado",progress:0,lessons:["Estrutura de prompt profissional","Personas e tom de voz","Cadeias de prompts","Biblioteca pessoal de prompts"]},
+ {icon:"💰",title:"Vendas e parceiros",level:"Todos os níveis",progress:10,lessons:["Prospecção local inteligente","Programa de Parceiros","Comissões de 10%, 15% e 20%","Atendimento que fecha venda"]}
+];
+var ASSISTANTS = [
+ {icon:"✨",name:"Criador de Ideias",desc:"Ideias de vídeo, campanha e conteúdo",hello:"Oi! Me conta o que você vende ou quer divulgar que eu monto ideias de vídeo pra você. (resposta de demonstração)"},
+ {icon:"🎬",name:"Roteirista",desc:"Roteiros curtos que prendem atenção",hello:"Bora escrever! Me fala o tema e a plataforma (TikTok, Reels, Shorts) que eu rascunho o roteiro. (resposta de demonstração)"},
+ {icon:"✍️",name:"Copy e Legendas",desc:"Legendas, hashtags e chamadas",hello:"Me manda o tema do post que eu escrevo a legenda com hashtags e CTA. (resposta de demonstração)"},
+ {icon:"📣",name:"Marketing",desc:"Estratégia e anúncios simples",hello:"Me conta seu objetivo — vender, crescer ou divulgar — que eu monto o plano. (resposta de demonstração)"}
+];
+var PLANS = [
+ {name:"Grátis",price:"R$ 0",period:"para começar",features:["Dashboard, foguinho e missões diárias","Aulas introdutórias da Academia","Studio Vídeo IA: até 3 roteiros por campanha","Calendário, campanhas, produções e biblioteca"]},
+ {name:"Creator",price:"R$ 29,90",period:"/mês",features:["Tudo do Grátis","Central de IA completa","Marketing Studio e Programa de Parceiros","Prospecção Local até 50 km","+50 créditos/dia (teto de acúmulo)","Até 5 roteiros por campanha"]},
+ {name:"Pro",price:"R$ 59,90",period:"/mês",highlight:true,features:["Tudo do Creator","Criador de Sites com IA","Prospecção Local até 100 km","+150 créditos/dia (teto de acúmulo)","Studio Vídeo IA ampliado: até 8 roteiros por campanha"]},
+ {name:"Studio",price:"R$ 119,90",period:"/mês",features:["Tudo do Pro","Prospecção Local até 150 km","+400 créditos/dia (teto de acúmulo)","Maior capacidade de produção","Acesso antecipado a novos módulos"]}
+];
+var state = { view:"inicio", credits:100, streak:3, claimed:false, assistant:0,
+  missions:[{text:"Criar 1 roteiro no Studio Vídeo IA",reward:15,done:false},{text:"Conversar com um assistente da Central",reward:10,done:false},{text:"Agendar 1 post no calendário",reward:10,done:false}],
+  posts:{} };
+(function seedPosts(){
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
+  function key(day){ return y+"-"+m+"-"+day; }
+  state.posts[key(Math.min(d+1,28))]=[{title:"Gancho + roteiro aprovado",cls:""}];
+  state.posts[key(Math.min(d+3,28))]=[{title:"Storyboard em cenas",cls:"c2"}];
+  state.posts[key(Math.min(d+5,28))]=[{title:"Pacote pronto p/ postar",cls:"c3"}];
+})();
+
+/* ============ Navegação entre telas ============ */
+function go(view){
+  state.view = view;
+  VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("on", v===view); });
+  Array.prototype.forEach.call($("viewNav").children,function(b){ b.classList.toggle("on", b.dataset.view===view); });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderNav(){
+  $("viewNav").innerHTML = VIEWS.map(function(v){
+    return '<button data-view="'+v+'" class="'+(state.view===v?"on":"")+'">'+esc(t("nav_"+v))+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("viewNav").children,function(b){
+    b.addEventListener("click",function(){ go(b.dataset.view); });
+  });
+}
+document.addEventListener("click",function(e){
+  var el = e.target.closest ? e.target.closest("[data-go]") : null;
+  if(el) go(el.dataset.go);
+});
+$("enterBtn").addEventListener("click",function(){ go("dashboard"); toast("🧪 "+t("demoTitle")+" "+t("dashSub")+"!"); });
+
+/* ============ Início ============ */
+function renderHome(){
+  var bars=[["Seg","Gancho + roteiro aprovado","linear-gradient(90deg,#7c3aed,#a78bfa)","82%"],
+            ["Qua","Storyboard em cenas","linear-gradient(90deg,#c026d3,#a78bfa)","62%"],
+            ["Sex","Produção acompanhada","linear-gradient(90deg,#0891b2,#67e8f9)","70%"],
+            ["Dom","Pacote pronto para publicar","linear-gradient(90deg,#d97706,#fcd34d)","54%"]];
+  $("heroBars").innerHTML = bars.map(function(b,i){
+    return '<div style="display:flex;align-items:center;gap:.6rem"><span style="width:2.4rem;flex:none;text-align:center;font-size:.72rem;font-weight:800;border:1px solid var(--border);border-radius:8px;padding:.35rem 0;background:rgba(0,0,0,.3)">'+b[0]+'</span>'+
+      '<div class="tbar" style="width:'+b[3]+';background:'+b[2]+';animation-delay:'+(350+i*160)+'ms">'+esc(b[1])+"</div></div>";
+  }).join("");
+  $("toolGrid").innerHTML = TOOLS.map(function(tool,i){
+    return '<button class="panel lift rise" data-go="'+tool.view+'" style="text-align:left;padding:1.15rem;animation-delay:'+(i*70)+'ms">'+
+      '<span class="tool-ic" aria-hidden="true">'+tool.icon+'</span>'+
+      '<span class="disp" style="display:block;font-weight:700;font-size:1.05rem;margin-top:.8rem">'+esc(tool.title)+"</span>"+
+      '<span class="small" style="display:block;margin-top:.35rem">'+esc(tool.text)+"</span></button>";
+  }).join("");
+  $("stepGrid").innerHTML = STEPS.map(function(s,i){
+    return '<div class="panel-soft lift rise" style="padding:1.1rem;animation-delay:'+(i*80)+'ms">'+
+      '<span class="disp" style="display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#22d3ee);font-weight:800;color:#fff">'+s[0]+"</span>"+
+      '<b class="disp" style="display:block;margin-top:.75rem">'+esc(s[1])+"</b>"+
+      '<p class="small" style="margin:.35rem 0 0">'+esc(s[2])+"</p></div>";
+  }).join("");
+}
+
+/* ============ Dashboard ============ */
+function renderDashboard(){
+  $("creditBalance").textContent = state.credits;
+  $("streakDays").textContent = state.streak;
+  $("missionList").innerHTML = state.missions.map(function(m,i){
+    return '<button class="mission panel-soft lift'+(m.done?" done":"")+'" data-mission="'+i+'">'+
+      '<span class="box" aria-hidden="true">'+(m.done?"✓":"")+"</span>"+
+      '<span class="mt" style="flex:1;font-weight:700;font-size:.92rem">'+esc(m.text)+"</span>"+
+      '<span class="tag">+'+m.reward+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("missionList").children,function(b){
+    b.addEventListener("click",function(){
+      var m = state.missions[+b.dataset.mission];
+      if(m.done){ toast("✅ Missão já cumprida nesta demo."); return; }
+      m.done = true; state.credits += m.reward; renderDashboard();
+      toast("🎉 +"+m.reward+" "+t("credits")+" (demo) — "+t("balance")+": "+state.credits);
+    });
+  });
+  var stats=[["3","Campanhas ativas"],["9","Roteiros no calendário"],["5","Aprovados"],["2","Em produção"]];
+  $("statGrid").innerHTML = stats.map(function(s){
+    return '<div class="panel-soft lift" style="padding:1rem"><div class="stat-num grad">'+s[0]+'</div><div class="small">'+esc(s[1])+' <span class="tag">demo</span></div></div>';
+  }).join("");
+  var quick=[["🎬","Studio Vídeo IA","videos"],["🤖","Central de IAs","ia"],["🎓","Cursos · Academia","cursos"],["🗓️","Calendário","calendario"],["💎","Planos e créditos","planos"],["🏠","Site público","inicio"]];
+  $("quickGrid").innerHTML = quick.map(function(q){
+    return '<button class="panel-soft lift" data-go="'+q[2]+'" style="display:flex;align-items:center;gap:.7rem;padding:1rem;text-align:left">'+
+      '<span class="tool-ic" aria-hidden="true">'+q[0]+'</span><b class="disp">'+esc(q[1])+"</b></button>";
+  }).join("");
+  var posts=[["Amanhã · 18h","Gancho + roteiro aprovado","TikTok · Vídeo curto"],["Em 3 dias · 12h","Storyboard em cenas","Instagram · Reels"]];
+  $("nextPosts").innerHTML = posts.map(function(p){
+    return '<div class="panel-soft lift" style="padding:1rem"><b class="disp">'+esc(p[1])+'</b><p class="small" style="margin:.3rem 0 0">'+esc(p[0])+" · "+esc(p[2])+' <span class="tag">demo</span></p></div>';
+  }).join("");
+}
+$("claimBtn").addEventListener("click",function(){
+  if(state.claimed){ toast("🔥 Foguinho de hoje já resgatado nesta demo. Amanhã tem mais!"); return; }
+  state.claimed = true; state.credits += 20; state.streak += 1;
+  var msg=$("claimMsg"); msg.textContent="🎉 +20 créditos de demonstração! Sequência de "+state.streak+" dias. Na versão completa, o resgate é 1x por dia (horário de Brasília).";
+  msg.classList.remove("hidden"); renderDashboard();
+});
+
+/* ============ Cursos ============ */
+function renderCourses(){
+  $("courseGrid").innerHTML = COURSES.map(function(c,i){
+    return '<article class="panel lift rise" style="padding:1.15rem;animation-delay:'+(i*60)+'ms">'+
+      '<div style="display:flex;align-items:center;gap:.7rem"><span class="tool-ic" aria-hidden="true">'+c.icon+'</span>'+
+      '<div style="min-width:0"><b class="disp" style="display:block">'+esc(c.title)+'</b><span class="small">'+esc(c.level)+" · "+c.lessons.length+" "+t("lessons")+"</span></div></div>"+
+      '<div class="progress" style="margin-top:1rem"><i style="width:'+c.progress+'%"></i></div>'+
+      '<p class="small" style="margin:.45rem 0 0">'+c.progress+"% · demo</p>"+
+      '<button class="btn btn-ghost" data-course="'+i+'" style="width:100%;justify-content:center;margin-top:.9rem;padding:.55rem">'+t("watchDemo")+" ▾</button>"+
+      '<div class="hidden" id="lessons-'+i+'" style="display:grid;gap:.45rem;margin-top:.8rem">'+
+        c.lessons.map(function(l,j){
+          return '<button class="lesson lift" data-lesson="'+esc(c.title)+" — "+esc(l)+'"><span aria-hidden="true">'+(j===0?"▶️":"🔒")+'</span><span style="flex:1;font-weight:700;font-size:.9rem">'+esc(l)+"</span></button>";
+        }).join("")+"</div></article>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-course]"),function(b){
+    b.addEventListener("click",function(){ $("lessons-"+b.dataset.course).classList.toggle("hidden"); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lesson]"),function(b){
+    b.addEventListener("click",function(){ toast("🎓 "+b.dataset.lesson+" — aula de demonstração, sem vídeo real aqui."); });
+  });
+}
+
+/* ============ Planos ============ */
+function renderPlans(){
+  $("planGrid").innerHTML = PLANS.map(function(p,i){
+    return '<article class="panel lift rise" style="padding:1.25rem;position:relative;animation-delay:'+(i*80)+'ms'+(p.highlight?";border-color:rgba(167,139,250,.65);box-shadow:0 18px 44px rgba(76,29,149,.5)":"")+'">'+
+      (p.highlight?'<span class="chip" style="position:absolute;top:-.8rem;left:1.1rem;background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff">Mais completo</span>':"")+
+      '<h3 class="disp" style="margin:0;font-size:1.1rem">'+esc(p.name)+"</h3>"+
+      '<p style="margin:.6rem 0 0"><span class="disp" style="font-size:1.9rem;font-weight:800">'+esc(p.price)+'</span> <span class="small">'+esc(p.period)+"</span></p>"+
+      '<ul style="list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem">'+
+        p.features.map(function(f){ return '<li style="display:flex;gap:.5rem;font-size:.9rem;color:#cbd5f5"><span style="color:#67e8f9" aria-hidden="true">✓</span>'+esc(f)+"</li>"; }).join("")+"</ul>"+
+      '<button class="btn '+(p.highlight?"btn-primary":"btn-ghost")+'" data-plan="'+esc(p.name)+'" style="width:100%;justify-content:center;margin-top:1.2rem;padding:.65rem">'+
+        (p.name==="Grátis"?"Começar grátis (demo)":"Quero o "+esc(p.name)+" (demo)")+"</button></article>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"),function(b){
+    b.addEventListener("click",function(){ toast("💎 Plano "+b.dataset.plan+": nesta demonstração não há compra nem cadastro. É só para conhecer os valores."); });
+  });
+}
+
+/* ============ Calendário ============ */
+function renderCalendar(){
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth(), today=now.getDate();
+  var first=new Date(y,m,1), startDow=first.getDay(), days=new Date(y,m+1,0).getDate();
+  var monthName = first.toLocaleDateString(langObj().speech,{month:"long",year:"numeric"});
+  $("calMonthLabel").textContent = monthName.charAt(0).toUpperCase()+monthName.slice(1)+" · demo";
+  var dow=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+  var html = dow.map(function(d){ return '<div class="dow">'+d+"</div>"; }).join("");
+  for(var i=0;i<startDow;i++) html += "<div></div>";
+  for(var d=1;d<=days;d++){
+    var posts = state.posts[y+"-"+m+"-"+d] || [];
+    html += '<button class="day lift'+(d===today?" today":"")+'" data-day="'+d+'" aria-label="Dia '+d+'">'+
+      '<span class="dn">'+d+"</span>"+
+      posts.map(function(p){ return '<span class="post '+p.cls+'" style="display:block">'+esc(p.title)+"</span>"; }).join("")+"</button>";
+  }
+  $("calGrid").innerHTML = html;
+  Array.prototype.forEach.call($("calGrid").querySelectorAll("[data-day]"),function(b){
+    b.addEventListener("click",function(){ addDemoPost(+b.dataset.day); });
+  });
+}
+var postCount = 0;
+function addDemoPost(day){
+  var now=new Date(), key=now.getFullYear()+"-"+now.getMonth()+"-"+day;
+  var titles=["Novo vídeo demo","Bastidores do studio","Dica rápida de IA","Oferta da semana","Live de perguntas"];
+  var cls=["","c2","c3"][postCount%3];
+  state.posts[key] = state.posts[key] || [];
+  state.posts[key].push({title:titles[postCount%titles.length],cls:cls});
+  postCount++; renderCalendar();
+  toast("🗓️ Post de demonstração agendado no dia "+day+". Nada fica salvo ao fechar.");
+}
+$("addPostBtn").addEventListener("click",function(){
+  var d=new Date().getDate(); addDemoPost(Math.min(d+2,28));
+});
+/* ============ Central de IAs (respostas de demonstração, no aparelho) ============ */
+function addMsg(logId, text, who){
+  var log=$(logId), div=document.createElement("div");
+  div.className="msg "+who; div.textContent=text; log.appendChild(div);
+  log.scrollTop = log.scrollHeight; return div;
+}
+function renderAssistants(){
+  $("assistantGrid").innerHTML = ASSISTANTS.map(function(a,i){
+    return '<button class="panel assistant lift'+(state.assistant===i?" on":"")+'" data-assistant="'+i+'">'+
+      '<span class="tool-ic" aria-hidden="true">'+a.icon+"</span>"+
+      '<b class="disp" style="display:block;margin-top:.7rem">'+esc(a.name)+"</b>"+
+      '<span class="small" style="display:block;margin-top:.25rem">'+esc(a.desc)+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-assistant]"),function(b){
+    b.addEventListener("click",function(){ selectAssistant(+b.dataset.assistant); });
+  });
+}
+function selectAssistant(i){
+  state.assistant=i; renderAssistants();
+  $("aiChatTitle").textContent = ASSISTANTS[i].icon+" "+ASSISTANTS[i].name;
+  $("aiChatLog").innerHTML=""; addMsg("aiChatLog", ASSISTANTS[i].hello, "bot");
+}
+function demoAiReply(assistant, prompt){
+  var p = prompt.trim(), topic = p.length>70 ? p.slice(0,70)+"…" : p;
+  var replies = [
+    "Boa! Para “"+topic+"”, eu começaria assim:\n\n1) Gancho: mostre o resultado final nos 3 primeiros segundos.\n2) Problema: uma frase curta com a dor do cliente.\n3) Solução: apresente a oferta em ação.\n4) CTA: “comenta QUERO que eu te mando o link”.\n\nQuer que eu monte 3 variações dessa ideia? (resposta de demonstração — na versão completa, a IA gera de verdade)",
+    "Rascunho de roteiro para “"+topic+"”:\n\n🎬 Cena 1 (0–3s): close no produto + texto grande na tela.\n🎬 Cena 2 (3–10s): você falando o benefício principal.\n🎬 Cena 3 (10–20s): prova rápida / antes e depois.\n🎬 Cena 4 (20–30s): CTA com urgência leve.\n\nPosso agendar esse roteiro no calendário na versão completa. (demonstração)",
+    "Legenda pronta para “"+topic+"”:\n\n“Você não precisa de mais tempo. Precisa do jeito certo. ✨ Salva esse post e manda pra quem precisa ver isso hoje.”\n\n#criacaodeconteudo #ia #marketingdigital #studiocentral\n\n(demonstração — na versão completa eu adapto ao seu tom de voz)",
+    "Plano rápido para “"+topic+"”:\n\n• Semana 1: 3 vídeos curtos de descoberta.\n• Semana 2: prova social + bastidores.\n• Semana 3: oferta com CTA direto.\n• Sempre: responder comentários em até 1h.\n\nQuer o calendário detalhado? Na versão completa eu monto dia a dia. (demonstração)"
+  ];
+  return replies[assistant] || replies[0];
+}
+$("aiForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("aiInput").value.trim(); if(!v) return;
+  $("aiInput").value=""; addMsg("aiChatLog", v, "me");
+  var typing=addMsg("aiChatLog","✨ Gerando exemplo…","bot");
+  setTimeout(function(){ typing.textContent = demoAiReply(state.assistant, v); $("aiChatLog").scrollTop=$("aiChatLog").scrollHeight; }, 650);
+});
+
+/* ============ Studio Vídeo IA (roteiro demo local) ============ */
+$("genVideoBtn").addEventListener("click",function(){
+  var idea=$("videoIdea").value.trim() || "seu produto";
+  var scenes=[
+    ["0–3s","Gancho","Close em "+idea+" com texto grande: “Você ainda faz isso do jeito difícil?”"],
+    ["3–10s","Problema","Mostre a dor: perda de tempo, dinheiro ou esforço sem "+idea+"."],
+    ["10–20s","Solução",""+idea.charAt(0).toUpperCase()+idea.slice(1)+" em ação, benefício principal falado olhando pra câmera."],
+    ["20–27s","Prova","Antes/depois ou depoimento curto de quem já usa."],
+    ["27–30s","CTA","“Comenta QUERO que eu te mando o link.” + seta para o perfil."]
+  ];
+  $("videoResult").innerHTML =
+    '<div class="panel rise" style="padding:1.2rem">'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center"><b class="disp" style="font-size:1.1rem;flex:1;min-width:10rem">🎬 Roteiro demo: '+esc(idea)+'</b><span class="tag">demonstração</span></div>'+
+    '<p class="small" style="margin:.5rem 0 0">Formato: vídeo curto vertical · 30s · TikTok / Reels / Shorts</p>'+
+    '<div class="grid g2" style="margin-top:1rem">'+
+      scenes.map(function(s,i){
+        return '<div class="panel-soft lift" style="padding:1rem"><span class="tag">Cena '+(i+1)+" · "+s[0]+"</span>"+
+          '<b class="disp" style="display:block;margin-top:.55rem">'+esc(s[1])+"</b>"+
+          '<p class="small" style="margin:.35rem 0 0">'+esc(s[2])+"</p></div>";
+      }).join("")+"</div>"+
+    '<div class="panel-soft" style="padding:1rem;margin-top:1rem"><b class="disp">📦 Pacote pronto para publicar (exemplo)</b>'+
+      '<p class="small" style="margin:.5rem 0 0"><b style="color:var(--text)">Título:</b> '+esc(idea)+" — o jeito fácil que ninguém te mostrou<br>"+
+      '<b style="color:var(--text)">Legenda:</b> Salva esse vídeo e manda pra quem precisa ver isso hoje. ✨<br>'+
+      '<b style="color:var(--text)">Hashtags:</b> #ia #criacaodeconteudo #studiocentral</p></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">'+
+      '<button class="btn btn-primary" data-go="calendario" style="padding:.6rem 1.1rem">🗓️ Ver no calendário</button>'+
+      '<button class="btn btn-ghost" id="copyScriptBtn" style="padding:.6rem 1.1rem">📋 Copiar roteiro</button></div></div>';
+  $("copyScriptBtn").addEventListener("click",function(){
+    var text="Roteiro demo: "+idea+"\n"+scenes.map(function(s,i){return "Cena "+(i+1)+" ("+s[0]+") "+s[1]+": "+s[2];}).join("\n");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("📋 Roteiro copiado!"); },function(){ toast("Não consegui copiar neste aparelho."); });
+    } else toast("Cópia não disponível neste navegador.");
+  });
+  $("videoResult").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ============ Seletor de idiomas com bandeiras SVG ============ */
+function renderLangBtn(){
+  var l=langObj();
+  $("langBtn").innerHTML='<span class="flag" aria-hidden="true">'+FLAGS[l.flag]+'</span>'+l.code+' <span aria-hidden="true">▾</span>';
+  $("langBtn").setAttribute("aria-label","Idioma: "+l.label);
+}
+function renderLangMenu(){
+  $("langMenu").innerHTML = LANGS.map(function(l){
+    return '<button role="menuitem" data-lang="'+l.key+'"><span class="flag" aria-hidden="true">'+FLAGS[l.flag]+'</span>'+esc(l.label)+
+      (l.key===lang?'<span class="sel">✓ '+esc(t("selected"))+"</span>":"")+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("langMenu").children,function(b){
+    b.addEventListener("click",function(){ setLang(b.dataset.lang); $("langMenu").classList.add("hidden"); $("langBtn").setAttribute("aria-expanded","false"); });
+  });
+}
+$("langBtn").addEventListener("click",function(e){
+  e.stopPropagation(); renderLangMenu();
+  var r=$("langBtn").getBoundingClientRect(), menu=$("langMenu");
+  menu.style.top=(r.bottom+8)+"px";
+  menu.style.left=Math.max(8,Math.min(r.right-240,window.innerWidth-248))+"px";
+  var open=$("langMenu").classList.toggle("hidden")===false;
+  $("langBtn").setAttribute("aria-expanded",String(open));
+});
+document.addEventListener("click",function(e){
+  if(!$("langMenu").classList.contains("hidden") && !e.target.closest(".langwrap")) $("langMenu").classList.add("hidden");
+});
+function applyLang(){
+  document.documentElement.lang = langObj().speech;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){ el.textContent=t(el.dataset.i18n); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){ el.innerHTML=t(el.dataset.i18nHtml); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){ el.placeholder=t(el.dataset.i18nPh); });
+  renderLangBtn(); renderNav(); renderCourses(); renderCalendar(); renderDashboard();
+  $("faiscaBubble").textContent = t("bubble");
+}
+function setLang(key){
+  lang=key; applyLang();
+  toast("🌎 "+langObj().label);
+  speak(t("bubble"));
+}
+/* ============ Faísca original (SVG) ============ */
+$("faiscaSvg").innerHTML =
+'<svg width="76" height="82" viewBox="0 0 140 152" role="img" aria-label="Faísca, robozinho ajudante do Studio Central">'+
+'<defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>'+
+'<linearGradient id="ff" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#f97316"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>'+
+'<ellipse cx="70" cy="146" rx="34" ry="5" fill="rgba(15,23,42,.28)"/>'+
+'<path d="M34 104 C14 96 8 72 18 54 C24 43 38 46 40 58 C42 72 42 90 46 100 Z" fill="url(#fb)" stroke="#bae6fd" stroke-width="2"/>'+
+'<path d="M25 58 C31 70 33 86 38 98 C27 92 19 76 25 58 Z" fill="#5eead4" opacity=".85"/>'+
+'<path d="M70 88 C98 88 112 106 110 126 C108 143 92 150 70 150 C48 150 32 143 30 126 C28 106 42 88 70 88 Z" fill="url(#fb)" stroke="#bae6fd" stroke-width="2"/>'+
+'<path d="M48 90 C58 98 62 104 61 116 C60 126 52 128 48 118 C44 108 43 98 48 90 Z M48 90 C66 84 88 84 100 92 C84 96 62 96 48 90 Z" fill="#2dd4bf"/>'+
+'<path d="M106 100 C122 108 126 126 116 138 C108 147 96 140 97 128 C98 116 100 106 106 100 Z" fill="url(#fb)" stroke="#bae6fd" stroke-width="2"/>'+
+'<ellipse cx="25" cy="58" rx="8" ry="15" fill="#e0f2fe" stroke="#bae6fd" stroke-width="2"/>'+
+'<ellipse cx="115" cy="58" rx="8" ry="15" fill="#e0f2fe" stroke="#bae6fd" stroke-width="2"/>'+
+'<path d="M70 14 C98 14 114 32 114 58 C114 82 96 96 70 96 C44 96 26 82 26 58 C26 32 42 14 70 14 Z" fill="url(#fb)" stroke="#bae6fd" stroke-width="2"/>'+
+'<path d="M48 17 C58 11 82 11 92 17 C82 21 58 21 48 17 Z" fill="#2dd4bf"/>'+
+'<g class="flame"><path d="M70 0 C76 7 78 12 74 17 C71 20 66 19 64 15 C62 10 65 5 70 0 Z" fill="url(#ff)"/></g>'+
+'<path d="M70 34 C92 34 104 46 104 62 C104 79 90 89 70 89 C50 89 36 79 36 62 C36 46 48 34 70 34 Z" fill="#0b1220"/>'+
+'<path d="M38 62 Q48 50 58 62 Q48 68 38 62 Z M82 62 Q92 50 102 62 Q92 68 82 62 Z" fill="#22d3ee"/>'+
+'<circle cx="48" cy="59" r="2.4" fill="#ecfeff" opacity=".9"/><circle cx="92" cy="59" r="2.4" fill="#ecfeff" opacity=".9"/>'+
+'<path d="M61 76 Q70 83 79 76" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>'+
+'<path d="M70 118 C74 123 74 127 70 130 C66 127 66 123 70 118 Z" fill="url(#ff)"/></svg>';
+
+/* Voz do aparelho, no idioma escolhido */
+var voiceOn = true;
+function speak(text, onDone){
+  if(!voiceOn || !("speechSynthesis" in window)){ if(onDone) onDone(false); return; }
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = langObj().speech; u.rate = 0.96; u.pitch = 1.05;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var prefix = langObj().speech.slice(0,2).toLowerCase();
+    var pick = voices.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf(prefix)===0; })
+      .sort(function(a,b){
+        function score(v){ var n=(v.name||"").toLowerCase(); return (/natural|neural|premium|enhanced|google|microsoft/.test(n)?2:0)+(v.lang.toLowerCase()===langObj().speech.toLowerCase()?1:0); }
+        return score(b)-score(a);
+      })[0];
+    if(pick) u.voice = pick;
+    var finished=false;
+    function done(ok){ if(!finished){ finished=true; if(onDone) onDone(ok); } }
+    u.onend=function(){ done(true); }; u.onerror=function(){ done(false); };
+    window.speechSynthesis.speak(u);
+  }catch(err){ if(onDone) onDone(false); }
+}
+$("voiceToggle").addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  this.setAttribute("aria-pressed",String(voiceOn));
+  this.innerHTML=(voiceOn?"🔊 ":"🔇 ")+esc(t("voice"));
+  if(!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  toast(voiceOn?"🔊 Voz do Faísca ligada (voz do aparelho).":"🔇 Voz do Faísca desligada.");
+});
+
+/* Arrastar o Faísca (mouse e dedo); toque curto abre o chat */
+(function(){
+  var el=$("faisca"), dragging=false, moved=false, sx=0, sy=0, ox=0, oy=0;
+  el.addEventListener("pointerdown",function(e){
+    dragging=true; moved=false; sx=e.clientX; sy=e.clientY;
+    var r=el.getBoundingClientRect(); ox=r.left; oy=r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>8) moved=true;
+    if(!moved) return;
+    var x=Math.max(4,Math.min(window.innerWidth-84,ox+dx));
+    var y=Math.max(4,Math.min(window.innerHeight-90,oy+dy));
+    el.style.left=x+"px"; el.style.top=y+"px"; el.style.right="auto"; el.style.bottom="auto";
+    $("faiscaBubble").classList.add("hidden");
+  });
+  function end(){
+    if(!dragging) return; dragging=false;
+    if(!moved) toggleFaiscaChat();
+  }
+  el.addEventListener("pointerup",end);
+  el.addEventListener("pointercancel",function(){ dragging=false; });
+  el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleFaiscaChat(); } });
+  setTimeout(function(){ $("faiscaBubble").classList.add("hidden"); }, 9000);
+})();
+
+var faiscaGreeted=false;
+function toggleFaiscaChat(force){
+  var chat=$("faiscaChat");
+  var show = typeof force==="boolean" ? force : chat.classList.contains("hidden");
+  chat.classList.toggle("hidden",!show);
+  $("faiscaBubble").classList.add("hidden");
+  if(show && !faiscaGreeted){
+    faiscaGreeted=true;
+    var greet={pt:"Oi! Eu sou o Faísca 🔥 Posso te mostrar o Studio Central, explicar os planos ou começar o tutorial com a aura luminosa. O que você quer ver?",
+      en:"Hi! I'm Faísca 🔥 I can show you Studio Central, explain the plans or start the tutorial with the glowing aura. What do you want to see?",
+      es:"¡Hola! Soy Faísca 🔥 Puedo mostrarte Studio Central, explicar los planes o empezar el tutorial con el aura luminosa. ¿Qué quieres ver?",
+      fr:"Salut ! Je suis Faísca 🔥 Je peux te montrer Studio Central, expliquer les formules ou lancer le tutoriel avec l'aura lumineuse. Que veux-tu voir ?",
+      de:"Hi! Ich bin Faísca 🔥 Ich kann dir Studio Central zeigen, die Pläne erklären oder das Tutorial mit der leuchtenden Aura starten. Was möchtest du sehen?",
+      it:"Ciao! Sono Faísca 🔥 Posso mostrarti Studio Central, spiegare i piani o avviare il tutorial con l'aura luminosa. Cosa vuoi vedere?"}[lang]||"Oi! Eu sou o Faísca 🔥";
+    addMsg("faiscaLog",greet,"bot"); speak(greet);
+    renderFaiscaChips();
+  }
+}
+function renderFaiscaChips(){
+  var chips=[["▶ Tutorial",function(){ toggleFaiscaChat(false); startTutorial(); }],
+             ["🎬 Vídeos",function(){ go("videos"); }],
+             ["🗓️ Calendário",function(){ go("calendario"); }],
+             ["💎 Planos",function(){ go("planos"); }],
+             ["🔥 Foguinho",function(){ go("dashboard"); }]];
+  $("faiscaChips").innerHTML=chips.map(function(c,i){
+    return '<button class="btn btn-ghost" data-chip="'+i+'" style="padding:.4rem .85rem;font-size:.82rem">'+esc(c[0])+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("faiscaChips").children,function(b){
+    b.addEventListener("click",function(){ chips[+b.dataset.chip][1](); });
+  });
+}
+$("faiscaClose").addEventListener("click",function(){ toggleFaiscaChat(false); });
+function faiscaReply(q){
+  var s=q.toLowerCase();
+  if(/tutorial|aura|mostra|tour/.test(s)) return {text:"Bora! Vou te guiar com a aura luminosa descendo enquanto eu falo. ✨",act:function(){ toggleFaiscaChat(false); startTutorial(); }};
+  if(/plano|preço|preco|valor|custa|assinar/.test(s)) return {text:"Tem plano Grátis pra começar, Creator R$ 29,90/mês, Pro R$ 59,90/mês e Studio R$ 119,90/mês. Nesta demo não tem compra, tá? Abri a tela de planos pra você ver.",act:function(){ go("planos"); }};
+  if(/foguinho|crédito|credito|miss/.test(s)) return {text:"O foguinho é sua recompensa diária: entra todo dia, resgata e ganha créditos pra usar nas IAs. Tá no dashboard — testa resgatar!",act:function(){ go("dashboard"); }};
+  if(/vídeo|video|roteiro|gravar/.test(s)) return {text:"No Studio Vídeo IA você descreve a ideia e recebe roteiro com storyboard, cena a cena. Abri a tela pra você testar com uma ideia sua.",act:function(){ go("videos"); }};
+  if(/calend|post|agenda/.test(s)) return {text:"O calendário organiza suas postagens por dia. Toca num dia pra agendar um post de demonstração.",act:function(){ go("calendario"); }};
+  if(/curso|aula|aprender|academia/.test(s)) return {text:"Na Academia tem cursos de IA, vídeos, sites, marketing e vendas. Abri pra você dar uma olhada nas trilhas.",act:function(){ go("cursos"); }};
+  if(/demo|teste|salva|cadastro|conta/.test(s)) return {text:"Isso aqui é uma demonstração pra teste: sem cadastro, nada é salvo e não tem compra real. Pode mexer em tudo sem medo! 🧪"};
+  if(/oi|olá|ola|eai|eaí/.test(s)) return {text:"Oi! 👋 Quer que eu faça o tutorial rapidinho ou prefere explorar sozinho? Posso abrir qualquer tela pra você."};
+  return {text:"Entendi! Nesta demonstração eu respondo com exemplos e te levo pras telas certas. Tenta perguntar de planos, foguinho, vídeos, calendário ou pede o tutorial. 🔥"};
+}
+$("faiscaForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("faiscaInput").value.trim(); if(!v) return;
+  $("faiscaInput").value=""; addMsg("faiscaLog",v,"me");
+  setTimeout(function(){
+    var r=faiscaReply(v); addMsg("faiscaLog",r.text,"bot"); speak(r.text);
+    if(r.act) setTimeout(r.act,500);
+  },450);
+});
+/* Microfone quando o navegador oferece */
+$("micBtn").addEventListener("click",function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var msg=$("micMsg");
+  if(!SR){
+    msg.textContent="🎙️ Este navegador não liberou o microfone aqui. Digita que o Faísca responde igual.";
+    msg.classList.remove("hidden"); return;
+  }
+  try{
+    var rec=new SR(); rec.lang=langObj().speech; rec.interimResults=false;
+    msg.textContent="🎙️ Ouvindo… fala aí!"; msg.classList.remove("hidden");
+    rec.onresult=function(ev){
+      var text=ev.results[0][0].transcript;
+      $("faiscaInput").value=text; msg.classList.add("hidden");
+      $("faiscaForm").dispatchEvent(new Event("submit",{cancelable:true}));
+    };
+    rec.onerror=function(){
+      msg.textContent="🎙️ Não consegui ouvir. Confere a permissão do microfone no navegador, ou digita que eu respondo igual.";
+    };
+    rec.start();
+  }catch(err){
+    msg.textContent="🎙️ Microfone indisponível aqui. Digita que o Faísca responde igual.";
+    msg.classList.remove("hidden");
+  }
+});
+
+/* ============ Tutorial com aura luminosa que desce acompanhando a fala ============ */
+var TUT_STEPS=[
+ {view:"inicio",target:"heroPanel",title:"Oi! Eu sou o Faísca",text:"Vou te mostrar o Studio Central rapidinho, falando com você. A aura luminosa desce acompanhando a minha fala, pra você saber onde olhar."},
+ {view:"dashboard",target:"foguinhoCard",title:"Foguinho todo dia",text:"Aqui no dashboard você resgata o foguinho todo dia, cumpre missões e ganha créditos para usar nas inteligências artificiais."},
+ {view:"ia",target:"aiChatPanel",title:"Central de IAs",text:"Escolha um assistente especializado e converse com ele para criar ideia, roteiro, legenda ou estratégia de marketing."},
+ {view:"videos",target:"videoFormPanel",title:"Studio Vídeo IA",text:"Descreva seu produto ou ideia aqui e receba roteiros completos com storyboard, cena a cena, prontos para produzir."},
+ {view:"calendario",target:"calPanel",title:"Calendário de conteúdo",text:"Seus vídeos ficam organizados por dia neste calendário. Toque num dia para agendar um post de demonstração."},
+ {view:"planos",target:"planGrid",title:"Planos e créditos",text:"Comece grátis e evolua quando quiser. Nesta demonstração não há compra nem cadastro, é só para conhecer. Bom teste!"}
+];
+var tut={on:false,step:0,paused:false,raf:0,startAt:0,elapsed:0,duration:6000};
+function tutCaptionRender(progress){
+  var text=TUT_STEPS[tut.step].text;
+  var cut=Math.max(0,Math.min(text.length,Math.floor(text.length*progress)));
+  $("tutCaption").innerHTML='<span class="said">'+esc(text.slice(0,cut))+"</span>"+esc(text.slice(cut));
+}
+function tutPlaceAura(){
+  var step=TUT_STEPS[tut.step], el=$(step.target);
+  if(!el) return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){
+    var r=el.getBoundingClientRect(), pad=8, aura=$("aura");
+    aura.style.left=Math.max(4,r.left-pad)+"px";
+    aura.style.top=Math.max(4,r.top-pad)+"px";
+    aura.style.width=Math.min(window.innerWidth-8,r.width+pad*2)+"px";
+    aura.style.height=(r.height+pad*2)+"px";
+  },420);
+}
+function tutTick(now){
+  if(!tut.on||tut.paused) return;
+  var progress=Math.min(1,(tut.elapsed+(now-tut.startAt))/tut.duration);
+  $("auraFill").style.height=(progress*100)+"%";
+  tutCaptionRender(progress);
+  if(progress<1) tut.raf=requestAnimationFrame(tutTick);
+}
+function tutPlay(){
+  var step=TUT_STEPS[tut.step];
+  tut.paused=false; tut.elapsed=0;
+  tut.duration=Math.max(4500, step.text.length*78);
+  $("tutPause").innerHTML="⏸ "+esc(t("pause"));
+  $("auraFill").style.height="0%"; tutCaptionRender(0);
+  speak(step.text);
+  tut.startAt=performance.now();
+  cancelAnimationFrame(tut.raf); tut.raf=requestAnimationFrame(tutTick);
+}
+function tutShow(i){
+  tut.step=Math.max(0,Math.min(TUT_STEPS.length-1,i));
+  var step=TUT_STEPS[tut.step];
+  go(step.view);
+  $("tutTitle").textContent="🔥 "+step.title;
+  $("tutStep").textContent=(tut.step+1)+" / "+TUT_STEPS.length;
+  $("tutPrev").style.visibility=tut.step===0?"hidden":"visible";
+  $("tutNext").innerHTML=(tut.step===TUT_STEPS.length-1?esc(t("finish")):esc(t("next")))+" →";
+  tutPlaceAura(); tutPlay();
+}
+function startTutorial(){
+  tut.on=true;
+  $("aura").classList.remove("hidden");
+  $("tutBar").classList.remove("hidden");
+  $("faiscaBubble").classList.add("hidden");
+  tutShow(0);
+}
+function endTutorial(done){
+  tut.on=false; cancelAnimationFrame(tut.raf);
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  $("aura").classList.add("hidden");
+  $("tutBar").classList.add("hidden");
+  if(done) toast("🎉 Tutorial terminado! Agora explora à vontade — é demonstração, nada é salvo.");
+}
+$("tutStart").addEventListener("click",startTutorial);
+$("tutNext").addEventListener("click",function(){
+  if(tut.step>=TUT_STEPS.length-1) endTutorial(true); else tutShow(tut.step+1);
+});
+$("tutPrev").addEventListener("click",function(){ tutShow(tut.step-1); });
+$("tutClose").addEventListener("click",function(){ endTutorial(false); });
+$("tutPause").addEventListener("click",function(){
+  if(tut.paused){
+    tut.paused=false; tut.startAt=performance.now();
+    this.innerHTML="⏸ "+esc(t("pause"));
+    if("speechSynthesis" in window) window.speechSynthesis.resume();
+    tut.raf=requestAnimationFrame(tutTick);
+  }else{
+    tut.paused=true; tut.elapsed+=performance.now()-tut.startAt;
+    cancelAnimationFrame(tut.raf);
+    this.innerHTML="▶ "+esc(t("resume"));
+    if("speechSynthesis" in window) window.speechSynthesis.pause();
+  }
+});
+window.addEventListener("resize",function(){ if(tut.on) tutPlaceAura(); });
+
+/* ============ Início ============ */
+renderHome(); renderPlans(); selectAssistant(0); applyLang(); go("inicio");
+if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>
